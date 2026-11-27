@@ -1,0 +1,21 @@
+{
+    "Number" : 1,
+    "Id" : 1,
+    "Zip" : "01234",
+    "DashOrderConfiguration": {
+        "Indices": [
+            {
+                "Name": "Id",
+                "Options": {
+                    "unique": true
+                }
+            },
+            {
+                "Name": "Zip"
+            }
+        ],
+        "Collation": {
+            "locale": "simple"
+        }
+    }
+}

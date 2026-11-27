@@ -1,0 +1,124 @@
+\chapter{Design}\label{cha:design}
+\section{Systemmodell}
+Mit den Ergebnissen der Anforderungsanalyse und der Festlegung von Billbee als zusätzliches Warenwirtschaftsystem wurde ein detailierteres Systemmodell entwickelt (Abbildung \ref{fig:systemmodell}).\\
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.25]{pics/systemmodell.pdf}}
+	\caption{Systemmodell}
+	\label{fig:systemmodell}
+\end{figure}\\
+Das ganze System baut darauf auf dass BillBee als Warenwirtschaftstool mit API-Schnittstelle verwendet wird. Das Import/Export-Modul zieht aus BillBee Daten zu Kunden, Produkten und Bestellungen. Diese Daten leitet es an das DB-Modul weiter, welches die Filterung und Ablage in eine lokale Datenbank verwaltet. Das DB-Modul sollte ebenfalls in der Lage sein, lokale Daten (Beispielsweise neue Bestellungen) mit BillBee zu synchronisieren. Das Statistik-Modul dient der Analyse der Daten auf Zusammenhänge und Trends. Das Notifikations-Modul benachrichtigt Kunden der Maldaner Coffee Roasters über Neuigkeiten und informiert Maldaner Coffee Roasters über Auffälligkeiten (überfällige Bezahlung, Kunde entfernt sich, etc.). Das Benutzer-Modul verwaltet alle Benutzergruppen, wobei es Benutzergruppen und die Authentifizierung einzelner Benutzer handhabt. Das Bestell-Modul verwaltet alle Bestellungen dieser Benutzer und berücksichtigt die Vorlieben und das bislang bekannte Bestellverhalten um angemessene Vorschläge anzubieten. Das Webserver-Modul verwaltet aus Python generierte Webseiten, ein bereits existierender Apache-Server dient hierbei als Grundlage. Die Webseiten werden im Konsumenten- und Kunden-Frontend dargestellt.\\
+Die letzten Besprechung (14.08.2019 \ref{subsec:14.08.19}) der finalen Anforderungen und daraus resultierenden Module führte zu eine Reduktion der Module. Im wesentlichen bietet das System Maldaner Coffee Roasters die Möglichkeit statistische Auswertungen auf Kunden-, Bestell- und Produktdaten auszuführen. Bestellungen sollen nicht über das System ausgeführt werden. Dadurch entfällt die Implementation des Notifikation-, Bestellung- und Benutzer-Modul. Da der einzige Benutzer des Systems Maldaner Coffee Roasters ist, entfällt ebenfalls das Konsumenten-Frontend. Abbildung \ref{fig:angepasstes_systemmodell} stellt das finale Systemmodell dar.
+
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.25]{pics/angepasstes_systemmodell.pdf}}
+	\caption{Angepasstes Systemmodell}
+	\label{fig:angepasstes_systemmodell}
+\end{figure}
+
+\section{Detailiertes Design}
+Für das detailierte Design sind die folgenden Bestandteile aus der Analyse und dem Systemmodell relevant:
+\begin{itemize}
+    \item{Middlewaremodule: Statistik, DB-Modul, Import/Export, Webserver}
+    \item{Frontendmoule: Grafische Analyse und Auswertung}
+    \item{Billbee API}
+    \item{Datenbanksystem(e)}
+\end{itemize}
+\subsection{Middlewaremodule} \label{sub:middleware}
+\textbf{Import/Export:}\\
+Das Import/Export Modul hat nach der finalen Systemmodellierung (Abbildung \ref{fig:angepasstes_systemmodell}) nur noch die Import-Funktionalität von Billbee zu DashOrder. Für dieses Modul sind die notwendigen Daten aus Billbee und die entsprechenden Billbee-API Aufrufe zu definieren (siehe Kapitel \ref{sub:bb_api}). Die Billbee Daten werden als JSON ausgeliefert und sollten mit nur geringsten Modifikationen für die DashOrder Middleware bereitgestellt werden. In diesem Sinne ist das Import-Modul eine Abstraktion der Billbee-API mit Fehlerbehandlung. Das weiter unten beschriebene DB-Modul übernimmt die Filterung und Speicherung der relevanten Daten. Hier greift der Grundsatz der Datensparsamkeit ein, indem nur die absolut notwendigsten Daten gespeichert werden. Aus dem Kundengespräch vom 14.08.19 (Anhang \ref{subsec:14.08.19}) leitet sich die Anforderung für den Umgang mit Kundendaten ab. Es sollen nur die Identifikatoren (Ids) und nicht die Kundennamen (und auch keine Adressen, emails, etc.) in der DashOrder Datenbank gespeichert werden. Daher wurde beschlossen, dass diese Daten nicht vom Import-Modul weitergegeben werden. Hier entsteht eine Filterung der von Billbee erhaltenen Daten. Dafür soll aber die Möglichkeit der Verwendung von Postleitzahlen (PLZ) in DashOrder möglich sein. Die Kombination aus Ids und PLZ als Datensatz wurde als unkritisch bewertet.\\ \\
+\textbf{DB-Modul:}\\
+Das Datenbank-Modul (DB-Modul) schafft eine Abstraktion für das in DashOrder verwendete Datenbanksystem (siehe Kapitel \ref{sub:datenbanksystem}). Auch dieses Modul ist daher eine API, wird aber nur intern verwendet und bietet (bisher) keine Zugriffsmöglichkeiten von ausserhalb des DashOrder Projekts. Alle anderen Middelware Module werden das DB-Modul nutzen, ohne die konkreten Datenbankabfragen (Queries) kennen zu müssen. Die angebotenen Funktionen des DB-Moduls werden mit den Anforderungen der anderen Module abgestimmt. Wenn generische Funktionalität in der Schnittstelle möglich ist, soll diese implementiert werden.\\ \\
+\textbf{Statistik:}\\
+Das Statistik-Modul ist der "`Übersetzer"' zwischen dem Frontendmodul "`Grafische Analyse und Auswertungen"' (GAA) und dem DB-Modul. Das GAA wird durch den Benutzer des Sytems verschiedene Datensätze in einer verarbeiteten Form benötigen. Ein Beispiel für eine Benutzereingabe im GAA könnte sein:\\ \\
+"`Zeige alle Umsätze meines Webshops über den Zeitraum des letzten Jahres an."'.\\ \\
+Diese Informationen sind zwar in den Datensätzen der Datenbank enthalten, müssen aber nach den, in der Benutzereingabe enthaltenen Anforderungen aufbereitet werden. Das Statistik-Modul kann die Daten hierfür beim DB-Modul abfragen, dann selbst verarbeiten und in der vom GAA geforderten Form zurückgeben. Für die Implementierung des Statistik-Moduls sind die Definitionen der möglichen Anfragen des GAA (siehe Kapitel \ref{sub:gaa}) eine notwendige Voraussetzung.\\ \\
+\textbf{Webserver:}\\
+Die Wahl des Webservers teilt sich in zwei Bereiche auf:
+\begin{itemize}
+    \item{Produktiv Umgebung (production environment)}
+    \item{Entwicklungs Umgebung (development environment)}
+\end{itemize}
+Für die Entwicklungs Umgebung kann ein leichtgewichtiger webserver lokal instanziiert werden. Manche Entwicklungsumgebungen bringen einen solchen Webserver mit. Für Produktiv Umgebungen bieten sich bewährte Webserver (z.Bsp. Apache oder nginx) als stabile, sichere Lösung an. Oft hängt die Wahl des Webservers auch von der verwendeten IT-Infrastruktur ab. So gibt es günstige virtuelle Server zur Monatsmiete mit fertig konfigurierten LAMP (Linux, Apache, MySQL, PHP) Umgebungen, aber auch (für wenig mehr Miete) vollständig konfigurierbare Rootserver. Auch der Betrieb in einer Server-cloud (z.Bsp. Amazon AWS) ist denkbar. Für dieses Projekt wird wahrscheinlich ein Apache Webserver in der Produktiv Umgebung eingesetzt.\\ \\
+\textbf{Zusätzliches Modul: Automatische Daten-Updates von Billbee}\\
+Eine optionale Idee für die Implementierung ist die automatische Aktualisierung von Billbee zu DashOrder in festgelegten Zeitintervallen. Dieses Modul ist nur in der Produktiv Umgebung sinvoll und kann durch eine dauerhaft laufende Instanz (ein Serverprogramm) realisiert werden.
+\subsection{Frontendmodul: Grafische Analyse und Auswertung (GAA)}\label{sub:gaa}
+Für das Frontend der grafischen Anaylse und Auswertung (GAA) bieten sich hauptsächlich zwei Varianten der Implementierung an:
+\begin{itemize}
+    \item{Standalone Software als Installationsdatei}
+    \item{Browserbasierte Anwendung auf einem Internetserver (mit Webserver) gehostet}
+\end{itemize}
+Die erste Variante schliesst sich durch Kundenanforderungen (Besprechungsprotokoll vom 11.04.19 \ref{subsec:11.04.19}) aus. Es ist eine Browseranwendung gewünscht. Daher muss der Fokus für GAA auf der Implementierung einer serverbasierten Web-Applikation liegen. Hierfür ist ein passendes Framework auszuwählen. Die Eingabe, Verarbeitung und Anzeige der Daten soll innerhalb dieses Frameworks erfolgen. Bisherige Kandidaten für solche Frameworks sind:
+\begin{itemize}
+    \item {Django: Python basiertes Webframework}
+    \item {Flask: Python basiertes Webframework, neuer als Django}
+    \item {Matplotlib und mpld3: Graphenerstellung in Python und Webkonvertierung durch mpld3}
+    \item {Dash und Plot.ly: Interaktive Graphen als Python Webframework}
+\end{itemize}
+Für die Auswahl werden kleine Prototypen implementiert, welche einen Einblick in den Funktionsumfang und das Zusammenspiel der Komponenten ermöglichen. Anhand dieser Prototypen wird die Entscheidung für die zu verwendenden Frameworks getroffen.\\ \\
+Zusätzlich zur Auswahl des Frameworks müssen die Inhalte von GAA definiert werden. Es stellen sich hierbei die folgenden Fragen:
+\begin{itemize}
+    \item{Was und wie kann ein Dashorder Benutzer auswählen?}
+    \item{Wie sieht die Ausgabe aus?}
+    \item{Welche Interaktionen sind sinnvoll?}
+    \item{Was muss die Web-Applikation ausserdem enthalten?}
+\end{itemize}
+Angefangen mit den Benutzer-Eingaben werden für GAA die folgenden Parametrisierungen definiert:
+\begin{itemize}
+    \item{Auswahl der Datenbasis (eventuell mehrfach oder kombinierend)}
+    \item{Auswahl der auszuwertenden Werte (eventuell mehrfach)}
+    \item{Auswahl des Zeitintervalls}
+\end{itemize}
+Die Zusammenhänge der Parameter sind in in den Abbildungen \ref{fig:gaabsp} \ref{fig:gaabsp2} anhand zweier Beispiele dargestellt. Die Diagrammart für dieses Beispiele sind hierbei beliebig gewählt, die Daten könnten auch in anderen Arten (z. Bsp. Balken- oder Punktdiagramme) dargestellt sein.
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.5]{pics/gaa_beispiel.pdf}}
+	\caption{GAA Beispiel: Umsatz eines einzelnen Kunden über Monate}
+	\label{fig:gaabsp}
+\end{figure}
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.5]{pics/gaa_beispiel_2.pdf}}
+	\caption{GAA Beispiel: Prozentualer Anteil der verkauften Kaffesorten im Webshop 1 im letzten Jahr}
+	\label{fig:gaabsp2}
+\end{figure}\\ \\
+Aus den Anforderungen (\ref{sec:anforderungsprofile}) ergeben sich die Auswahlmöglichkeiten in Tabelle \ref{tab:gaa_params}, sortiert nach der Datenbasis.\\
+\begin{table}[ht]
+\begin{center}
+\begin{tabular}[h]{|l|l|l|}
+    \hline
+    \textbf{Datenbasis} & \textbf{Werte} & \textbf{Zeitintervalle} \\
+    \hline
+    Kunde(n)    &   Umsatz,             &   Variabel,  \\
+                &   Produkt(e),         &   Vorgabe: Tag, Monat, Jahr, Alles \\
+                &   Bestellzeitpunkte,  &   \\
+                &   Shopkategorien      &   \\
+    \hline
+    Produkt(e)  &   Anzahl Kunden,      &   Variabel,  \\
+                &   Umsatz,             &   Vorgabe: Tag, Monat, Jahr, Alles \\
+                &   Bestellzeitpunkte,  &   \\
+                &   Shopkategorien      &   \\
+    \hline
+    Shopkategorie(n)    &   Umsatz,             &   Variabel,  \\
+                        &   Produkt(e),         &   Vorgabe: Tag, Monat, Jahr, Alles \\
+                        &   Anzahl Kunden       &   \\
+    \hline
+\end{tabular}
+\end{center}
+\caption{GAA Parametrisierungen}
+\label{tab:gaa_params}
+\end{table}\\
+Es ist zu erwarten, dass sich während der Implementierung und in der Testphase Änderungen und Erweiterungen dieser Parametrisierungen ergeben werden. Weiterhin hängen die Parameter, deren Eingabemöglichkeiten und die visuelle Ausgabe stark von dem ausgewählten Web-Framework ab. Es sollte eine möglichst generische Lösung in der Implementierung umgesetzt werden.
+\subsection{Billbee API}\label{sub:bb_api}
+Für die Implementierung des Import-Moduls (Kapitel \ref{sub:middleware} ist die Definition der aus Billbee benötigten Datensätze eine notwendige Voraussetzung. Hierfür wurden Testanfragen an die Billbee API entwickelt und auf die Kunden Anforderungen ausgewertet. Die Hauptkategorien für die Datensätze sind:
+\begin{itemize}
+    \item {Kunden Datensätze (nur Ids und Postleitzahlen)}
+    \item {Artikel Datensätze (inklusive Tags und Kategorien)}
+    \item {Bestellungen Datensätze (inklusive bestellter Artikel und deren Anzahl}
+\end{itemize}
+Um diese Definition möglichst generisch zu halten, wurden JSON Dateien als Referenz erstellt. Sowohl für die von Billbee empfangenen Daten als auch für die vom DB-Modul zu speichernden Daten sind diese JSON Refenzen einfach anzupassen (zukünftige Änderungen in der Billbee API). Beispiele von Billbee JSON Dateien für Kunden, Produkte und Bestellungen sind in Anhang \ref{sec:json_bb} dargestellt. Auch die in DashOrder gespeicherten Daten sind als JSON Referenzen definiert. Im Vergleich zu den von Billbee erhaltenen JSONs ist deutlich das Prinzip der Datensparsamkeit zu erkennen. Die DashOrder JSONs sind sehr viel kleiner (Anhang \ref{sec:json_mongo}).
+\subsection{Datenbank}\label{sub:datenbanksystem}
+MongoDB wird als Datenbank-System verwendet. Dies hat im wesentlichen zwei Gründe: Erstens ist es möglich mit MongoDB in bestehende Tabellenstrukturen (in MongoDB Dokument-Strukturen genannt) neue Daten hinzuzufügen, ohne sich explizit Gedanken darüber zu machen zu müssen ob diese Daten bereits existieren. Dies ermöglicht eine flexible Konfiguration der aus BillBee zu übernehmenden Daten. Zweitens bietet MongoDB dessen Verwendung auf verschiedenen Erfahrungsstufen. Einsteiger können MongoDB bereits innerhalb weniger Stunden sehr effektiv nutzen und einen Großteil der zumeist notwendigen Abfragen abbilden. Fortgeschrittene Entwickler können das volle Potential von MongoDB ausnutzen, was im Anbetracht der Möglichkeiten SQL nahe kommt.\\
+Ein Ziel ist die Datenbank sehr konfigurierbar zu gestalten. Dies ergibt sich zu einem durch die Verwendung von JSON-Konfigurationsdateien, innerhalb welcher definiert wird welche Daten aus BillBee in die Datenbank eingepflegt werden sollen und welche Schlüsselwerte und Spracheinstellungen verwendet werden sollen. Die initiale Konfiguration pro Kunde sollte so relativ einfach umzusetzen sein. Weiterhin kann eine bestehende Konfiguration um weitere Elemente einfach erweitert werden (hier zeigt sich die Stärke des ersten Grundes für die Entscheidung für MongoDB).\\
+Die BillBee API liefert Daten nicht normalisiert, was dazu führt das viele Informationen repetitiv aufgelistet sind und somit viel Speicherplatz belegen. Die Normalisierung der Daten vor der Einpflegung dieser in die Datenbank hat somit hohe Priorität.\\
+Das Datenbank-Modul sollte jegliche Informationen innerhalb der Datenbank für andere Module auf eine Art und Weise abstrahieren, die sicher stellt das keine Kenntnisse über die interne Struktur der Datenbank notwendig ist.
+\section{Entwicklungsumgebung}
+Da alle teilhabenden Entwickler bislang die meiste Erfahrung in der Programmiersprache Python gesammelt haben, fällt die Wahl der Programmiersprache auf Python 3. Es ist weiterhin praktisch das Python 3 einen Interpreter verwendet und somit keine Binärdateien für verschiedene Prozessorarchitekturen nach jeder neuen Version des Produkts kompiliert werden müssen.\\
+Als Versionsverwaltungstool wird GitLab verwendet, da dieses auf der zur Verfügung gestellten Infrastruktur bereits vorhanden ist. Damit die gemeinschaftliche Arbeit möglichst Konfliktfrei verlaufen kann, erfolgt vor Beginn des Projekts die Einigung auf einige Regeln. Diese Regeln umfassen den Projektaufbau (Ordnerhierarchie), maximale Zeilenlängen, Tabgröße, Namenskonventionen, Angabe von Typen (Python ist eine nicht-typisierte Sprache), Dokumentation von Code und Verwendung von Loggern zum protokollieren von Ereignissen. Einige dieser Regeln beruhen auf gegenseitiges Vertrauen bezüglich der Umsetzung dieser, andere können wiederum mit Hilfe von Tools erzwungen werden. Zu diesen Tools gehören Flake8 und Isort. Die Verwendung von Git-Precommit Hooks, welche die erfolgreiche Ausführung der zuvor genannten Tools erzwingt bevor die Änderungen in die Versionsverwaltung übernommen werden dürfen, wird ermöglicht, beruht jedoch auf einer freiwilligen Basis. Es erfolgt die Einrichtung einer Gitlab- \glqq Continious Integration\grqq\ (CI) Pipeline, welche innerhalb der Versionsverwaltung hinzugefügte Änderungen prüft. Die Prüfung umfasst die Ausführung von Flake8 und Isort und eigens verfassten Testfällen, sowie das erzeugen einer Dokumentation. Im Kontrast zu Git-Precommit Hooks erfolgt die Ausführung der Gitlab-CI Pipeline nicht lokal sondern in der Versionsverwaltung und ist verpflichtend. Dies hilft bei der Entscheidung, ob ein Feature-Branch mit dem Master-Branch (der immer eine saubere und lauffähige Version enthalten sollte) verschmolzen werden sollte. Die Umwandlung der Dokumentation innerhalb des Codes in eine statische HTML-Dokumentation erfolgt mittels Sphinx. Als Entwicklungsumgebung bietet sich Atom an, da dieser frei zugänglich und (unter Anderem durch eine Vielfalt an Erweiterungen) hoch konfigurierbar ist. Mit Atom ist Beispielsweise möglich, die Codestil-Prüfung mittels Flake8 und Isort automatisch während des Verfassens des Codes durchzuführen.

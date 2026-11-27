@@ -1,0 +1,48 @@
+\chapter{Analysen}\label{cha:analysen}
+In der ersten Projektphase waren mehrere Stufen der Analyse notwendig. Der Bedarf des Kunden musste erfasst werden um daraus detailierte Anforderungen an das Gesamtsystem entwickeln zu können. Die Bedarfsanalyse wurde auf der Basis von mehreren Gesprächen und deren möglichst detailierter schriftlicher Ausarbeitung ermittelt. Die sich ergebenden Anforderungen wurden innerhalb des Projektteams ausgearbeitet und zum inhaltlichen Abgleich mit dem Kunden besprochen.
+
+\section{Bedarfsanalyse}
+\subsection{Initales Gespräch}
+% TODO: Referenz auf Termine erstellen
+Während des initialen Gespräches (Termin am 01.04.2019, siehe Tabelle \ref{tbl:Terminliste}) präsentierte der Kunde Dashbuttons (siehe Abbildung \ref{fig:dashbutton}). Diese Dashbuttons sind in Rahmen eines Startup-Projekts entstanden, für das im November 2018 ein Insolvenzverfahren angemeldet wurde, was letztendlich dazu führte das die Dashbuttons nicht weiterentwickelt wurden. Vorerst ergab sich als Projektziel, die Funktionsweise der Dashbuttons über Reverse Engineering zu ermitteln und geeignete Software dafür zu entwickeln. Das Gespräch wurde nicht protokolliert, die Resultate wurden jedoch zwischen Thorsten Knoll und Harald Heckmann wiederholt und ausgewertet, das entsprechende Besprechungsprotokoll ist im Anhang \ref{subsec:08.04.19} enthalten.
+% - Gespräch mit Kunde, hat Dashbuttons gezeigt
+% - Dashbuttons waren leftovers von einem startup, werden nicht mehr weiter produziert
+% - Idee: Reverse  Engineering und dann Software dafür basteln. Kunde soll einfach Bedarf signalisieren können
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.4]{pics/dashbutton.pdf}}
+	\caption{Dashbutton}
+	\label{fig:dashbutton}
+\end{figure}
+\subsection{Allgemeinere Bedarfsituation}
+Nach einiger Recherche stellte sich das Reverse Engineering der Dashbuttons allerdings als komplexes und aufwändiges Unterfangen dar, welches nach eigener Abschätzung nicht im Rahmen dieses Projekts zufriedenstellend zu bewältigen war. Um den Wunsch des Kunden trotzdem erfüllen zu können, kam die Idee auf eigene simple Prototypen für Dashbuttons zu bauen und dafür die notwendige Software zu entwickeln. Dieser Vorschlag basierte auf der Erkenntnis, dass die vollständige Entwicklung eines Systems dieser Art weniger Aufwändig ist als das bereits bestehende System aufzubereiten. Im nächsten Kundengespräch wurde diese Idee präsentiert (Termin am 11.04.2019, siehe Tabelle \ref{tbl:Terminliste}). Dabei stellte sich heraus, dass die Dashbuttons nur ein Mittel zu einem größeren Ziel waren. Das größere Ziel besteht im Wesentlichen daraus, eine höhere Kundenbindung zu erreichen. Im weiteren Verlauf des Gespräches wurde genauer spezifiziert, wie dieses Ziel erreicht werden soll. Ein Managementsystem für Kunden ergab sich als Quintessenz aus den Gesprächen.
+% - Weiteres Gespräch mit Sebastian, Vorschlag neue Buttons zu entwickeln da Reverse Engineering + Software zu zeitaufwändig
+% - Im Gespräch stellte sich heraus, das die Dashbuttons nur eines (von vielen Möglichen) Mittel(n) zur Kundenbindung waren
+% - Wendung im Gespräch: Dashbuttons zunächst ignorieren, herausfinden was Sebastian mit Hilfe von neuer Hard/Software erreichen möchte
+%- Kunde äußerte Wunsch nach Managementsystem für Kunden, deren Bestellungen und Rechnungen
+% Kundenbindung, Bestellungsanalyse, Notifikationen
+\subsection{Entstehende Notwendigkeiten}
+Das Managementsystem soll die Verwaltung von Rechnungen und Kunden möglichst einfach umzusetzen, Statistiken über die Bestellungen und das Bestellverhalten einzelner Kunden erstellen und Handlungsempfehlungen über Benachrichtigungen erzeugen. Dadurch soll die Verwaltung von Bestellungen für Maldaner Coffee Roasters und deren Kunden erleichtert werden. Des weiteren sollen Trendbewegungen und sich entfernende Kunden erkannt und Maldaner Coffee Roasters mitgeteilt werden, wodurch letztendlich eine höhere Kundenbindung erreicht wird. Weiterhin soll dieses System einfach in Zukunft Erweiterbar sein, sodass neue Funktionen nach Abschluss dieses Projekts simpel hinzugefügt werden können. Das entsprechende Besprechungsprotokoll ist im Anhang \ref{subsec:11.04.19} enthalten. Um die Funktionalität des Systems feiner bestimmten zu können, ist Notwendig zu wissen, welche unterschiedlichen Kundengruppen existieren und welche Anforderungen das System erfüllen muss um diese Kundengruppen hinsichtlich der zuvor bestimmten Ziele zu bedienen. Diese Informationen wurden im Rahmen einer Anforderungsanalyse erarbeitet.
+
+
+% - Ziele: Datenverwaltung, Statistische Auswertungen um nächste Schritte gezielter zu Planen, Kundenbindung durch besseren Service auf Grund von mehr Information
+% - Anschließend: Besprechung mit Kunden, welche seiner Kunden+Szenarieren auftreten
+% - Für verschiedene Zielgruppen+Szenarieren müssen als nächstes Anforderungen an das System formuliert werden, bevor im Design festgelegt wird welche Komponenten Bestandteil des Systems sind.
+% Detailierte Anforderungsanalyse\\
+% Alternative Softwarelösungen für Buchhaltung und Warenwirtschaft
+
+\section{Anforderungsanalyse}
+Für die Anforderungsanalyse wurde ein Modell entwickelt (Abbildung \ref{fig:anfmodell}). In diesem Modell sind die verschiedenen Konsumententypen als Anforderungsprofile enthalten. Jedes Anforderungsprofil hat eine eigene Menge von Anforderungen an das zu entwickelnde Systemmodell. Diese sind in einer Art Steckbrief für jedes Anforderungsprofil im Anhang \ref{sec:anforderungsprofile} enthalten.
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.4]{pics/anforderungsmodell.pdf}}
+	\caption{Anforderungsmodell}
+	\label{fig:anfmodell}
+\end{figure}
+\newline
+Aus der Anforderungsanalyse soll sich herausstellen, welche Benutzergruppen existieren und welche Anforderungen von jeder Benutzergruppe an das System bestehen. Aus der Besprechung vom 11.04.2019 (siehe \ref{subsec:11.04.19}) stellten sich bereits Benutzergruppen heraus. Die Benutzergruppen wurden zwei übergeordneten Gruppen zugeordnet, Benutzer die ein Abonnement verwenden und eigenständig ein Konto erzeugen und verwalten und Benutzer die sporadisch bestellen und üblicherweise kein Konto im System hinterlegen. In beiden Gruppen müssen für alle Bestellmodelle die Anforderungen der Maldaner Coffee Roasters GmbH als Verkäufer berücksichtigt werden. Benutzergruppen sind unter Anderem Privatkunden und Unternehmen mit einem/mehreren Verkaufstelle/n und Einkauf/Einkäufen, wobei das System zwischen festen und dynamischen Abonnementlaufzeiten für diese Benutzergruppen unterscheiden soll. Die sporadischen Verkaufsmodellen umfassen Einzelbestellungen, Verkäufe and Theken, Shop-im-Shop und Catering. Mit Hilfe der Bedarfsanalyse wurden für die Benutzergruppen Anforderungen formuliert. In der Besprechung vom 17.04.2019 (siehe \ref{tbl:Terminliste}) wurden die bereits angefertigten Anforderungsmodelle zusammen mit dem Kunden besprochen. Dieser bestätigte die Sinnhaftigkeit der Anforderungen und fügte Ergänzungen hinzu. Nach erneuter Überarbeitung sind die Anforderungen vollständig. Die Anforderungen werden im nächsten Kapitel \ref{cha:design} zu Modulen zugewiesen, welche im Gesamtsystem diese Anforderungen erfüllen.
+% - Sinn der Anforderungsanalyse?
+% - Unterschiedliche Gruppen: Abo / Sporadisch - Warum?
+% - Jedes Anforderungsmodell kurz erläutern und referenzieren
+% - Abschließend Übergang von Anforderungsmodellen zu Design
+
+\input{kapitel/buchhaltung}
+

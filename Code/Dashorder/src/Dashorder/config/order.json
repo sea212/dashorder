@@ -1,0 +1,63 @@
+{
+    "BillBeeOrderId": 72958850,
+    "CreatedAt": "2019-08-16T00:00:00",
+    "Currency": "EUR",
+    "Customer": {
+        "Id": 60866626
+    },
+    "CustomerNumber": "1",
+    "OrderItems": [
+        {
+            "Discount": 0.0,
+            "IsCoupon": false,
+            "Product": {
+                "BillbeeId": 16006474
+            },
+            "Quantity": 2.0,
+            "TaxIndex": 1,
+            "TotalPrice": 13.2,
+            "UnrebatedTotalPrice": 13.2
+        }
+    ],
+    "PaymentMethod": 4,
+    "Seller": {
+        "BillbeeShopId": 62168,
+        "BillbeeShopName": "Mein Webshop"
+    },
+    "ShippingCost": 4.5,
+    "TaxRate1": 19.0,
+    "TaxRate2": 7.0,
+    "TotalCost": 17.7,
+    "DashOrderConfiguration": {
+        "Indices": [
+            {
+                "Name": "BillBeeOrderId",
+                "Options": {
+                    "unique": true
+                }
+            },
+            {
+                "Name": "PaymentMethod"
+            },
+            {
+                "Name": "Currency"
+            },
+            {
+                "Name": "CreatedAt"
+            },
+            {
+                "Name": "Customer"
+            },
+            {
+                "Name": "OrderItems.Product.BillbeeId"
+            },
+            {
+                "Name": "OrderItems.TotalPrice"
+            }
+        ],
+        "Collation": {
+            "locale": "de",
+            "strength": 2
+        }
+    }
+}

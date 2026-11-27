@@ -1,0 +1,230 @@
+% !TeX spellcheck = de_DE_frami
+\documentclass[a4paper,twoside,toc=bibliography,chapterprefix,headings=normal,11pt]{scrreprt}
+
+% Fonts
+%\usepackage{libertine}
+%\usepackage[libertine]{newtxmath}
+\usepackage{palatino}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{listings}
+
+\lstdefinelanguage{json}{
+    basicstyle=\normalfont\ttfamily,
+    numbers=left,
+    numberstyle=\scriptsize,
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=lines,
+}
+
+\usepackage{ntheorem}
+
+\usepackage{enumerate}
+
+\usepackage{ngerman}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+%\setmainlanguage[babelshorthands=true]{german}
+\setmainlanguage[variant=us]{english}
+\setotherlanguage[babelshorthands=true]{german}
+
+\usepackage{tabularx}
+\usepackage{framed}
+
+% Quellcode
+\usepackage{listings}
+
+% Build an index
+\usepackage{makeidx}
+
+% Stuff for the bibliography
+\usepackage[backend=biber,
+            style=alphabetic,
+            citestyle=alphabetic]{biblatex}
+\usepackage[babel]{csquotes}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\bibliography{main.bib}
+
+\usepackage{multicol}
+
+\usepackage{microtype}
+\usepackage[justification=centering]{subfig}
+\usepackage{wrapfig}
+\usepackage[skip=5pt,margin=10pt,font=small,labelfont=bf,labelsep=endash]{caption}
+
+\usepackage{url}
+
+% Package for Abbreviations (glossaries)
+\usepackage[acronym=true,
+            toc=true,
+            nomain=true,
+            section=chapter
+            ]{glossaries}
+\usepackage{glossary-mcols}
+\usepackage{glossary-tree}
+\glssetwidest{LD-OTS}
+\setglossarystyle{alttree}
+
+\renewcommand{\glspostdescription}{} %Punkt hinter der Beschreibung entfernen (Doku S. 55)
+\renewcommand{\acronymname}{Abkürzungsverzeichnis}   % Ändern der vordefinierten Bezeichnungen (Doku S. 11)
+\renewcommand{\entryname}{Abkürzung}
+\renewcommand{\descriptionname}{Beschreibung}
+
+\loadglsentries{abkuerzungen}
+\makeglossaries
+
+% Activate git support
+\usepackage{gitinfo}
+
+% Comment this for the final release
+%\usepackage{draftwatermark}
+\usepackage{todonotes}
+
+\usepackage[paper = a4paper,
+                    includeall,
+                    height=260mm,
+                    width=185mm,
+                    left=15mm,
+                    headheight=8mm,
+                    headsep=5mm,
+                    foot = 15mm,
+                    nomarginpar = false,
+                    hmarginratio = 1:1,
+                    top = 15mm,
+                    bindingoffset = 10mm,
+                    heightrounded]{geometry}
+
+\usepackage[xetex,
+            bookmarksopen=true,
+            hyperfootnotes=false,
+            breaklinks=true,
+            bookmarks=false,
+            pdfpagemode=UseOutlines,
+            pdftitle={Dashorder},
+            pdfauthor={Harald Heckmann, Thorsten Knoll},
+            pdfcreator={Harald Heckmann, Thorsten Knoll}]{hyperref}
+
+
+% Schönere Bildunterschriften
+\renewcaptionname{ngerman}{\contentsname}{Inhalt}
+\renewcaptionname{ngerman}{\listfigurename}{Abbildungen}
+\renewcaptionname{ngerman}{\listtablename}{Tabellen}
+\renewcaptionname{ngerman}{\figurename}{Abb.}
+\renewcaptionname{ngerman}{\tablename}{Tab.}
+
+% Tabellen nicht in anderen Abschnitt platzieren
+\usepackage[section]{placeins}
+
+% Baue einen Index
+\makeindex
+
+\renewcommand*{\thechapter}{\arabic{chapter}}
+%\newcommand*{\chapternumbersize}{\Huge}
+\newcommand*{\chapternumbersize}{\fontsize{2cm}{1cm}\selectfont}
+\renewcommand*{\chapterformat}{%
+	\raggedleft
+	\enskip \chapternumbersize\thechapter\\
+	\hrulefill\\[-.25ex]
+}
+\renewcommand*{\chapterheadstartvskip}{\vskip 4\baselineskip}
+\renewcommand*{\chapterheadendvskip}{%
+	\vspace{-\baselineskip}\noindent{\setlength{\parskip}{0pt}\Huge\hrulefill\par}
+	\vspace{\baselineskip}
+}
+\setkomafont{chapter}{\sffamily\huge}
+
+% Search path for graphics
+\graphicspath{{pics/}}
+
+% Style for algorithms
+\usepackage[german, linesnumbered]{algorithm2e}
+
+% Some macros
+%% Index-Generation
+\newcommand{\sindex}[1]{#1\index{#1}}
+\newcommand{\dindex}[1]{\emph{#1}\index{#1}}
+\input{macros.tex}
+
+\setlength\parindent{0.3em}
+\begin{document}
+
+%------------------------------------------------------------------------------
+\selectlanguage{german}
+%------------------------------------------------------------------------------
+\begin{titlepage}
+	\vspace{60pt}
+	\begin{center}
+		\begin{minipage}{0.49\textwidth}
+            \raggedright
+            \includegraphics[scale=0.2]{logo_hsrm}
+        \end{minipage}
+		\begin{minipage}{0.49\textwidth}
+            \raggedleft
+            \includegraphics[scale=0.2]{pics/dashorder_logo.png}
+        \end{minipage}
+
+		\vspace{100pt}
+		{\large Dokumentation}\\
+		\vspace{15pt}
+		\textbf{\Huge DashOrder}\\
+		\vspace{40pt}
+		\textbf{\Large Ein Managementsystem für Bestellvorgänge \\ \vspace{0.3cm} am Bedarfsbeispiel der Maldaner Coffee Roasters GmbH}\\
+
+		\vspace{20pt}
+		\textbf{\today}\\
+		\vspace{100pt}
+		\hfill\begin{minipage}{0.49\textwidth}
+        \begin{center}
+		\Large Harald Heckmann\\{\small \texttt{Harald.Heckmann@hs-rm.de}}
+        \end{center}
+		\end{minipage}\hfill%
+	    \begin{minipage}{0.49\textwidth}
+        \begin{center}
+		\Large Thorsten Knoll\\{\small \texttt{Thorsten.Knoll@hs-rm.de}}
+        \end{center}
+	    \end{minipage}\hfill
+		\vfill
+	\end{center}
+	\newpage
+	\cleardoublepage
+\end{titlepage}
+
+\phantomsection
+\tableofcontents
+\cleardoublepage
+
+%\phantomsection
+%\listoffigures
+%\cleardoublepage
+
+%\phantomsection
+%\printglossaries
+%\cleardoublepage
+
+\input{kapitel/einleitung}
+\input{kapitel/analysen}
+\input{kapitel/design}
+\input{kapitel/implementierung}
+\input{kapitel/ergebnis}
+
+% Index
+\cleardoublepage
+\appendix
+\input{kapitel/anhang}
+\cleardoublepage
+\addcontentsline{toc}{chapter}{Stichwortverzeichnis}
+\def\indexname{Stichwortverzeichnis}
+\makeatletter
+\printindex
+\makeatother
+
+\cleardoublepage
+\renewcommand{\UrlFont}{\small\ttfamily}
+\printbibliography
+
+
+\end{document}

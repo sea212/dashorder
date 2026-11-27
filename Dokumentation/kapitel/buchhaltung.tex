@@ -1,0 +1,70 @@
+\section{Buchhaltung, Warenwirtschaft und Webshop}
+Ein notwendiger Teil der Anforderungen an eine unternehmerische Softwarelösung besteht aus der Pflicht zur Buchhaltung und deren steuerlicher Erfassung gegenüber dem Finanzamt. Der Kunde hat seine Bereitschaft geäußert, von der bisherigen Buchhaltungssoftware auf andere Produkte umzusteigen. Weiterhin erscheint es sinnvoll, die Warenwirtschaft mit in diesen Prozess einzugliedern. Erst aus der Kombination von Warenwirtschaft und Buchhaltung ergibt sich die Erfassung der notwendigen Datenbestände für die in Kapitel XXX entwickelten Anforderungen und die Möglichkeit zu deren Auswertung. Daher wird im Folgenden beschrieben, welche Buchhaltungssoftware bisher beim Kunden verwendet wird, welche weiteren Lösungen existieren und welche Änderungen vorgeschlagen werden.
+\subsection{Bestehende Lösungen}
+Die bisher genutzte Buchhaltungssoftware ist die cloudbasierte Browseranwendung "`Lexoffice"' \footnote{\url{https://lexoffice.de}}. Diese zeichnet sich durch einfache Benutzung ohne tiefere buchhalterische Kenntnisse und die installationsfreie Anwendung im Browser aus. Sie kann daher sowohl auf PCs, als auch auf mobilen Geräten unabhängig vom Betriebssystem genutzt werden. Beim Kunden sind hauptsächlich ein Notebook unter OSX und weitere mobile Geräte (Tablet, Telefon) im Einsatz. Weiterin ist "`Lexoffice"' die Entwicklung einer deutschen Firma (Haufe-Lexware GmbH) und komform mit den folgenden deutschen Standards und Verordungen:
+\begin{itemize}
+    \item Die aktuelle Datenschutzgerundverordnung (DSGVO)
+    \item Der DATEV Standard
+    \item Die Grund­sät­ze zur ord­nungs­mä­ßi­gen Füh­rung und Auf­be­wah­rung von Bü­chern, Auf­zeich­nun­gen und Un­ter­la­gen in elek­tro­ni­scher Form so­wie zum Da­ten­zu­griff (GoBD)
+\end{itemize}
+Eine erste Idee zur Einbindung von "`Lexoffice"' in das DashOrder Projekt ist durch das Datenflussdiagramm in Abbildung \ref{fig:datenfluss1} erkennbar. Lexoffice stellt in diesem Diagramm die Hauptdatenquelle für alle weiteren Bestandteile dar.
+\begin{figure}[ht]
+	\centerline{\includegraphics[scale=0.4]{pics/datenfluss_1.pdf}}
+	\caption{Datenflussdiagramm mit LexOffice als Hauptdatenquelle}
+	\label{fig:datenfluss1}
+\end{figure}\\
+Ein eingehender Blick auf die  Exportfunktionen von "`Lexoffice"' zeigt die Beschränkungen für die Verwendung in diesem Projekt auf. Alle Exportfunktionen (Abbildung \ref{fig:lexexport}) sind ausschließlich für die buchhaltungsrelevanten Datensätze ausgelegt. Der Export der Artikellisten und detailierten Rechnungspositionen ist nicht integriert. Dies wurde durch Tests mit allen Exportmöglichkeiten herausgefunden. "`Lexoffice"' ist daher nicht als Hauptdatenquelle geeignet, welche dann durch ein Warenwirtschafts- und Bestellmanagementsystem erweitert würde.
+\begin{figure}[ht]
+	\centerline{\includegraphics[scale=0.8]{pics/lexoffice_export.pdf}}
+	\caption{Lexoffice Exportfunktionen}
+	\label{fig:lexexport}
+\end{figure}\\
+Weiterhin setzt der Kunde das Webshopsystem "`Woocommerce"' \footnote{\url{https://woocommerce.com/}} in Verbindung mit einer Wordpress Homepage auf einer eigenen Serverinstanz in ein. Eine Migration zu einem anderen Shopsystem ist aktuell nicht geplant, für die Zukunft aber sehr wahrscheinlich. "`Woocommerce"' ist eine weit verbreitete Lösung für Webshops und wird daher auch von vielen Buchhaltungs- und Warenwirtschaftssytemen unterstützend angebunden. So existieren auch mehrere Anbindungen zwischen "`Woocommerce"' und "`LexOffice"'. Die bestehnde Kombination dieser beiden Softwareprodukte ist daher ergänzend.\\
+\subsection{Anforderungen an eine neue Lösung}
+Wie weiter oben beschrieben, sind die Exportfunktionen von "`Lexoffice"' nicht anwendbar für die Entwicklung von DashOrder. Das der Kunde den Wunsch geäußert hat in Zukunft auch ein Warenirtschaftsystem verwenden zu wollen, kommen eine Vielzahl von Produkten in Betracht. Vor der Sichtung und Bewertung wurden die Anforderungen hinsichtlich der Entwicklung von DashOrder und den Anforderungen des Kundens definiert:
+\begin{itemize}
+    \item Eventuell weitere Verwendung von LexOffice für die Buchhaltung.
+    \item Anbindung und Verwaltung mehrerer Shopsysteme oder Shopkategorien.
+    \item Differenzierte Abbildung der Shop- und Produktkategorien (z.Bsp. Tags).
+    \item Weiteres Softwareprodukt für die Warenwirtschaft (WaWi).
+    \item Eventuell eine integrierte Buchhaltungs- und WaWi-Lösung.
+    \item Weiterhin ohne Installationsaufwand (Cloudbasiert, o.ä.).
+    \item Auf möglichst vielen verschiedenen Geräten nutzbar.
+    \item Umfangreiche Export- oder API-Schnittstelle für den Import zu DashOrder.
+\end{itemize}
+Auf Basis dieser Definitionen konnte nun eine Auswahl und Bewertung exitierender Produkte vorgenommen werden.
+\subsection{Alternativen Check}
+Im Bereich Buchhaltung und Warenwirtschaft gibt es sehr viele verschiedene Anbieter und Produkte. Eine vollständige Marktübersicht ist nicht Bestandteil dieses Projekts. Durch einen ersten Vergleich auf Grund der Produkt Werbeseiten konnten etliche Produkte aussortiert werden. Dieser Prozess ist hier nicht vollständig dokumentiert, es wurden dabei aber die folgenden Produkte betrachtet und ausgeschlossen: Faktura, pixi, SAP business online, sevDesk, freeFiBu, Debitoor. Die in der nachfolgend genannten Produkte wurden ausführlicher betrachtet.
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Produkt} & \textbf{Cloud, Browser} & \textbf{OS, Geräte} & {API} \\
+\hline
+LexOffice WaWi  & Nein: Eigener Server & Win, Alle & Nein \\
+\hline
+JTL & Nein: Eigener Server & Win, Remote Desktop & DB-Zugriff \\
+\hline
+Sage Cloud  & Ja & All & Nein \\
+\hline
+Billbee & Ja & Alle & Ja \\
+\hline
+\end{tabular}
+\caption{Übersicht: Warenwirtschafts Systeme}
+\end{center}
+\end{table}\label{tbl:wawisysteme}
+\vspace{-0.5cm}\\
+Nach Absprache mit dem Kunden wurde Billbee als Favorit ausgewählt. Sowohl bietet Billbee die gewünschte Funktionalität, als auch eine Anbindung zu "`LexOffice"' und "`Woocommerce"' an. Weiterhin bietet Billbee eine eigene REST-API mit guter Dokumentation als Schnittstelle zu DashOrder. Somit kann der Kunde weiterhin die gewohnten und schon für ihn konfigurierten Systeme nutzen und erhält die zusätzliche Funktionalität einer Warenwirtschaft (Billbee) und einer Auswertungs- und Analysesoftware (DashOrder).
+\begin{figure}[ht]
+	\centerline{\includegraphics[scale=0.4]{pics/datenfluss_2.pdf}}
+	\caption{Datenflussdiagramm mit Billbee als Hauptdatenquelle}
+	\label{fig:datenfluss2}
+\end{figure}\\
+Hierdurch ändert sich die Datenflussrichtung zwischen im Vergleich zu Abbildung \ref{fig:datenfluss1} an einer wesentlichen Stelle. Mit dem Einsatz von Billbee wird die verbindliche Rechnungsstellung nicht mehr in LexOffice getätigt, sondern in Billbee. LexOffice kann weiterhin für die Buchhaltung verwendet werden, erhält aber sämtliche Ausgangsrechungen aus Billbee. Hierfür existiert ein automatisierter Prozess in Billbee. Das neue Datenflussdiagramm zeigt Abbildung \ref{fig:datenfluss2}
+\subsection{Billbee API}
+Das überzeugendste Argument für den Einsatz von Billbee in Verbindung mit DashOrder ist das Application-Programmable-Interface (API) von Billbee. Die Billbee API ist gut dokumentiert \footnote{\url{https://app.billbee.io/swagger/ui/index}}, einfach anzuwenden und enthält alle für DashOrder notwendigen Datenschnittstellen. Hauptsächlich sind alle Datensätze über den Artikel- und Kundenstamm, sowie die Bestellungshistorie inklusive der Einzelpositionen abrufbar. Eine weitere Anforderung des Kunden sind die Verwendung von Tags und Kategorien für die Eigenschaften der Produkte (z.Bsp. Aromanoten des Kaffees) und die Sortierung nach Verkaufskanal (Theke, Webshop, Abonnenten, etc.). Auch diese Daten sind über die Billbee API abrufbar. In Abbildung \ref{fig:bb_api} ist ein Ausschnitt der Billbee API dargestellt, der die möglichen Abfragen bezüglich des Kundenstamms auflistet.
+\begin{figure}[ht]
+	\centerline{\includegraphics[scale=0.27]{pics/billbee_api.png}}
+	\caption{Billbee API: Kundenabfragen}
+	\label{fig:bb_api}
+\end{figure}

@@ -1,0 +1,59 @@
+\chapter{Einleitung}\label{cha:einleitung}
+Das Curriculum im Masterstudium der Informatik an der Hochschule RheinMain schreibt als letztes Modul vor der abschließenden Masterthesis ein ausgiebiges Forschungs- und Entwicklungsprojekt vor. Dieses Modul ist für den Arbeitsumfang von 18 CreditPoints gestaltet, was mehreren hundert Stunden Zeitumfang pro Teilnehmer entspricht. Es ist vorgesehen dieses Projekt als Gruppenarbeit durchzuführen, wobei jeder Teilnehmer diesen Arbeitsumfang in das Projekt einbringt. Dieser großzügige Rahmen ermöglicht die intensive Aufarbeitung, Anwendung und Kombination der im Studium erlernten Fähigkeiten.\\
+\\
+Eine Möglichkeit, diesen Rahmen auszufüllen ist die ganzheitliche Planung und Entwicklung eines IT-Produkts. Ein solches IT-Produkt kann
+\begin{itemize}
+    \item Modulinhalte aus dem bisherigen Studium integrieren.
+    \item Raum für innovative Ideen und Forschung bieten.
+    \item den gesamten Planungs-, Entwicklungs- und Auslieferungszyklus umspannen.
+    \item in Kooperation mit einem potentiellen oder fiktiven Kunden durchgeführt werden.
+    \item eine Basis für zukünftige Geschäftsaktivitäten (StartUp) formen.
+\end{itemize}
+Die genannten Eigenschaften eines solchen Produkts zeigen Herausforderungen auf, welche im bisherigen Verlauf des Studiums alleine durch die Menge des definierten Arbeitsumfangs nicht bearbeitet werden konnten. Als Zusammenfassung könnte es wie folgend formuliert werden:
+\begin{center}
+    \textbf{Es ist Zeit für neue Herausforderungen. Erstellen wir ein Produkt!}
+\end{center}
+Aus dieser Idee ergeben sich direkte Folgefragen, wie zum Beispiel:
+\begin{itemize}
+    \item Was für ein Produkt könnte das sein?
+    \item Gibt es im persönlichen Umfeld potentiellen Kunden?
+    \item Was ist der Bedarf eines solchen Kundens?
+\end{itemize}
+Die Antworten auf diese Fragen und die Beschreibung des Produkts "`DashOrder"' werden in den kommenden Kapiteln dieser Dokumentation erläutert.
+
+\section{Die Projektidee und das Produkt}
+Was unterscheidet ein gutes von einem schlechten Produkt?\\ \\
+Diese Frage sollte zum Startpunkt der Diskussionen über die Projektidee werden. Die favorisierten Antworten des Projektteams für die Eigenschaften eines guten Produkt sind:
+\begin{itemize}
+    \item Ein Produkt mit Bedarf am Markt.
+    \item Ein Produkt für das Kunden bezahlen würden.
+    \item Ein Produkt das eine Lücke im Markt füllt.
+    \item Ein Produkt das wirtschaftlichen Mehrwert für die Kunden erzeugt.
+    \item Ein Produkt das funktional erweiterbar ist und eventuell die Basis für eine Produktfamilie bietet.
+\end{itemize}
+Eine Vorgehensweise zur "`Erfindung"' eines solchen Produkts könnte die Entwicklung einer Produktskizze mit nachfolgender Marktanalyse durch Umfragen sein. Da aber die Resourcen für ausreichende Marktanalysen in diesem studentischen Projekt nicht vorhanden waren, wurde ein anderer Ansatz gewählt:\\ \\
+Im Bekanntenkreis der selbstständigen Unternehmer nachfragen, welches IT-Produkt für sie interessant wäre und die oben genannten Eigenschaften für sie erfüllen würde.\\ \\
+Aus diesen Gesprächen hat sich die Zusammenarbeit mit der "`Maldaner Coffee Roasters GmbH"' \footnote{\url{https://maldanercoffee.com/}}, vertreten durch deren Inhaber Sebastian Schulz entwickelt. Eine ausgiebige Bedarfs- und Anforderungsanalyse wurde durchgeführt und ist in Kapitel \ref{cha:analysen} beschrieben. Die zugehörigen Besprechungsprotokolle und Anforderungsprofile sind detailiert im Anhang \ref{cha:anhang} aufgeführt.\\ \\
+Aus diesen Analysen entstand die Idee für das Produkt
+\begin{figure}[h]
+	\centerline{\includegraphics[scale=0.2]{pics/dashorder_logo.png}}
+	\label{fig:dashorderlogo}
+\end{figure}\\
+DashOrder ist ein Ergänzungsprodukt zu dem bestehenden Buchhaltungs- und Warenwirtschaftssystem "`Billbee"' \footnote{\url{https://www.billbee.io/}}. Es füllt eine Lücke in der Auswertung, Analyse und Darstellung der in "`Billbee"' vorhandenen Bestellungsdaten. Für Klein- und Mittelständige Unternehmen (KMU) und insbesondere StartUp-Unternehmen sind nur sehr wenige Analyse- und Auswertungsssyteme über die Kundendaten am Markt verfügbar. Die meisten Lösungen in diesem Bereich (z.Bsp. SAP Systeme) sind für KMUs und StartUps nicht wirtschaftlich verwendbar. Erst ab einer gewissen Unternehmensgröße rechnen sich diese Produkte. Im Bereich der Buchhaltungs- und Warenwirtschaftssoftware bilden sich diese Anforderungen durch flexible, größtenteils cloudbasierte Produktlösungen für KMUs ab. Hier sind "`Pay-per-use"' Bezahlmodelle ein leichter und erschwinglicher Einstieg in die Welt der unternehmerischen Buchhaltung und Warenwirtschaft.\\ \\
+Beispiele für solche Produkte sind "`LexOffice"' \footnote{\url{https://www.lexoffice.de/}} und "`Billbee"'. Weiterhin spielt für diese Produktkategorien auch die deutsche Gesetzgebung (z.Bsp. DSGVO) eine wichtige Rolle, sodass Produkte aus dem nicht-deutschen Anbieterraum meist nicht in Betracht kommen können. Wird allerdings eine solche, beschriebene "`Einstiegslösung"' für KMUs verwendet, sind die Möglichkeiten der Daten-Auswertungen und -Analysen oft stark eingeschränkt.\\ \\
+Und genau hier setzt "`DashOrder"' als Produkt an. Die in "`Billbee"' enthaltenen Daten können mit "`DashOrder"' ausgewertet werden. Somit sind präzise und detailierte Aussagen und Handlungsempfehlungen für das eigene Unternehmen mit "`DashOrder"' wesentlich einfacher erreichbar. Eine oft verwendete, bisherige Lösung dieser Problematik besteht in der doppelten Datenhaltung in Kalkulationsprogrammen (z.Bsp. Microsoft Excel). Diese doppelte Datenhaltung erübrigt sich mit der Verwendung von "`DashOrder"'. D.h. für den Kunden reduziert sich der Aufwand der, meist manuellen, doppelten Datenhaltung und erhöht sich der Nutzen aus den schon vorhandenen Datenbeständen. Eine Beschreibung der Features von "`Dashorder"' ist auf der Produkthomepage unter dieser URL zu finden:
+\begin{center}
+    \url{https://dashorder.de}
+\end{center}
+\section{Beteiligte und Rollenverteilung}
+\textbf{Prof. Dr. Marc Zschiegner}\\
+Projektbetreung innerhalb der Hochschule RheinMain, Wiesbaden.
+\\ \\
+\textbf{Sebastian Schulz}\\
+Inhaber der Maldaner Coffee Roasters GmbH in Wiesbaden.
+\\ \\
+\textbf{Harald Heckmann}\\
+Student und Projektteilnehmer.
+\\ \\
+\textbf{Thorsten Knoll}\\
+Student und Projektteilnehmer.
